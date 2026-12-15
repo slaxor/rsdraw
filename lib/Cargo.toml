@@ -8,4 +8,4 @@ license.workspace = true
 jpeg-decoder = { version = "0.3", default-features = false }
 tiny-skia = { version = "0.12.0", default-features = false, features = ["std", "simd"] }
 ttf-parser = { version = "0.25.1", default-features = false, features = ["std"] }
-wimp = { git = "https://github.com/slaxor/wimp", version = "0.1.3" }
+wimp = { git = "https://github.com/slaxor/wimp", version = "0.2.0" }
