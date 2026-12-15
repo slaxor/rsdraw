@@ -1,6 +1,6 @@
 # Installing drawplus
 
-Every release on <https://github.com/slaxor/drawplus/releases> carries:
+Every release on <https://git.int.m11s.de/slaxor/drawplus/releases> carries:
 
 | System | File | Install with |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ There is no ready-made macOS build. With Rust installed
 (<https://rustup.rs>):
 
 ```sh
-cargo install --locked --git https://github.com/slaxor/drawplus drawplus-gui
+cargo install --locked --git https://git.int.m11s.de/slaxor/drawplus drawplus-gui
 ```
 
 ## Nix
@@ -27,20 +27,20 @@ cargo install --locked --git https://github.com/slaxor/drawplus drawplus-gui
 Run it without installing:
 
 ```sh
-nix run github:slaxor/drawplus
+nix run git+https://git.int.m11s.de/slaxor/drawplus
 ```
 
 Install it into your profile:
 
 ```sh
-nix profile install github:slaxor/drawplus
+nix profile install git+https://git.int.m11s.de/slaxor/drawplus
 ```
 
 Or take it into a NixOS or Home Manager flake:
 
 ```nix
 {
-  inputs.drawplus.url = "github:slaxor/drawplus";
+  inputs.drawplus.url = "git+https://git.int.m11s.de/slaxor/drawplus";
 
   # NixOS
   environment.systemPackages = [ inputs.drawplus.packages.x86_64-linux.default ];

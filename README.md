@@ -3,7 +3,7 @@
 A small vector drawing program in the style of Draw (and later DrawPlus)
 on RISC OS: it reads and writes RISC OS Draw files (filetype &AFF, here
 usually `name,aff`), with the RISC OS look and feel from
-[wimp](https://github.com/slaxor/wimp).
+[wimp](https://git.int.m11s.de/slaxor/wimp).
 
 ## Layout
 
