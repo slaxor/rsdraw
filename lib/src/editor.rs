@@ -673,6 +673,35 @@ impl wimp::app::View for Editor {
         Some(Editor::new(Rc::clone(&self.config)))
     }
 
+    /// The drawing changed elsewhere, with its paper, grid, layers and
+    /// settings; the window keeps its file, zoom and selection.
+    fn absorb(&mut self, snapshot: &[u8]) -> bool {
+        let Some(drawing) =
+            snapshot::Document::parse(snapshot).and_then(|kept| drawfile::parse(&kept.bytes).ok())
+        else {
+            return false;
+        };
+        let options = drawing.options().unwrap_or(self.options);
+        let mut current = self.doc.drawing.clone();
+        self.store_settings(&mut current, &options);
+        if current == drawing {
+            return true;
+        }
+        self.options = Options {
+            zoom: self.view.zoom,
+            ..options
+        };
+        self.layers = Layers::from_drawing(&drawing);
+        self.doc_settings = DocSettings::from_drawing(&drawing);
+        let count = drawing.objects.len();
+        self.doc.edit(|d| *d = drawing);
+        self.selection.retain(|&i| i < count);
+        if self.editing.as_ref().is_some_and(|e| e.object >= count) {
+            self.editing = None;
+        }
+        true
+    }
+
     /// The drawing as it would be saved, unsaved changes included.
     fn snapshot(&self) -> Option<Vec<u8>> {
         let mut drawing = self.doc.drawing.clone();
@@ -728,6 +757,36 @@ mod tests {
             assert_eq!(back.title(), ed.title(), "{label}");
             assert_eq!(back.view.zoom, ed.view.zoom, "{label}");
             assert_eq!(wimp::app::View::snapshot(&back), Some(kept), "{label}");
+        }
+    }
+
+    #[test]
+    fn absorbing_takes_the_drawing_and_keeps_the_file() {
+        let square = edit::rectangle(Point::new(0, 0), Point::new(1000, 1000));
+        let mut other = test_editor();
+        let object = Object::Path(Style::default().path(square));
+        other.doc.edit(|d| d.objects.push(object));
+        let changed = wimp::app::View::snapshot(&other).expect("a snapshot");
+        let cases = [
+            (
+                "same",
+                wimp::app::View::snapshot(&test_editor()).expect("a snapshot"),
+                true,
+                false,
+            ),
+            ("changed", changed, true, true),
+            ("garbage", b"not a snapshot".to_vec(), false, false),
+        ];
+        for (label, snapshot, absorbs, modifies) in cases {
+            let mut ed = test_editor();
+            ed.doc.path = Some(PathBuf::from("/home/mine,aff"));
+            assert_eq!(
+                wimp::app::View::absorb(&mut ed, &snapshot),
+                absorbs,
+                "{label}"
+            );
+            assert_eq!(ed.doc.modified(), modifies, "{label}");
+            assert!(ed.title().starts_with("/home/mine,aff"), "{label}");
         }
     }
 
