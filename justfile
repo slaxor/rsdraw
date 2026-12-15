@@ -28,21 +28,26 @@ roundtrip +files:
 
 # Sets the version in Cargo.toml and Cargo.lock and refreshes outputHashes.json.
 bump version:
-    scripts/version.sh bump {{ version }}
+    bash "$(just wimp-dir)/scripts/version.sh" bump {{ version }}
 
 # Bumps, commits, tags v<version>, pushes branch and tag; CI builds the packages.
 release version: lint test
-    scripts/version.sh release {{ version }}
+    bash "$(just wimp-dir)/scripts/version.sh" release {{ version }}
 
 # Refreshes outputHashes.json, the Nix hashes of the git dependencies in Cargo.lock.
 hashes:
-    scripts/version.sh hashes
+    bash "$(just wimp-dir)/scripts/version.sh" hashes
 
 # Moves wimp to its newest commit.
 wimp:
     cargo update --package wimp
-    scripts/version.sh hashes
+    bash "$(just wimp-dir)/scripts/version.sh" hashes
 
 # Builds the browser version into target/web.
 web:
-    scripts/web.sh drawplus-gui drawplus
+    bash "$(just wimp-dir)/scripts/web.sh" drawplus-gui drawplus
+
+# wimp's checkout, where the scripts are that wimp's applications share.
+[private]
+wimp-dir:
+    @cargo metadata --format-version 1 --locked | jq -r '.packages[] | select(.name == "wimp") | .manifest_path | rtrimstr("/Cargo.toml")'

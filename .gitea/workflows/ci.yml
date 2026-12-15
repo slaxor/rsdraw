@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+
+defaults:
+  run:
+    shell: nix develop .#ci --command bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  test:
+    runs-on: nix
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --target wasm32-unknown-unknown --all-targets --locked -- -D warnings
+
+  # On a version tag: packages, installer and web page on the Gitea
+  # release, the web page as <owner>/drawplus-web in Gitea's registry. With
+  # wimp's scripts (see its README, Releases).
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test]
+    runs-on: nix
+    env:
+      CRASH_REPORTS_ENDPOINT: ${{ vars.CRASH_REPORTS_ENDPOINT }}
+      CRASH_REPORTS_BUCKET: ${{ vars.CRASH_REPORTS_BUCKET }}
+      CRASH_REPORTS_KEY_ID: ${{ vars.CRASH_REPORTS_KEY_ID }}
+      CRASH_REPORTS_SECRET: ${{ secrets.CRASH_REPORTS_SECRET }}
+      RELEASE_TOKEN: ${{ github.token }}
+      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: wimp
+        run: |
+          wimp="$(cargo metadata --format-version 1 --locked \
+            | jq -r '.packages[] | select(.name == "wimp") | .manifest_path')"
+          echo "WIMP=${wimp%/Cargo.toml}" >> "${GITHUB_ENV}"
+      - run: bash "${WIMP}/scripts/release.sh" "${GITHUB_REF_NAME}"
+      - run: bash "${WIMP}/scripts/gitea-release.sh" "${GITHUB_REF_NAME}" dist/*
+      - run: bash "${WIMP}/scripts/gitea-push.sh" drawplus-web "${WIMP}/image/push.sh" target/web

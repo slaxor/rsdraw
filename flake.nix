@@ -3,9 +3,21 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     rust-overlay.url = "github:oxalica/rust-overlay";
+    # Rust targets and CI tools shared by wimp's applications
+    wimp = {
+      url = "git+https://git.int.m11s.de/slaxor/wimp";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
   };
   outputs =
-    { nixpkgs, rust-overlay, ... }:
+    {
+      self,
+      nixpkgs,
+      rust-overlay,
+      wimp,
+      ...
+    }:
     let
       pkgs = import nixpkgs {
         system = "x86_64-linux";
@@ -16,7 +28,7 @@
           "rust-src"
           "rust-analyzer"
         ];
-        targets = [ "wasm32-unknown-unknown" ];
+        targets = wimp.lib.rustTargets;
       };
       runtimeLibs = with pkgs; [
         wayland
@@ -57,6 +69,11 @@
           pkgs.fontconfig.bin
         ];
         LD_LIBRARY_PATH = runtimePath;
+      };
+      # What the CI runs in: cross builds, packages, images.
+      devShells.x86_64-linux.ci = pkgs.mkShell {
+        inputsFrom = [ self.devShells.x86_64-linux.default ];
+        packages = wimp.lib.ciPackages pkgs;
       };
     };
 }
