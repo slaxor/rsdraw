@@ -50,7 +50,7 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/v')
         run: bash "${WIMP}/scripts/gitea-release.sh" "${GITHUB_REF_NAME}" dist/*
       - run: bash "${WIMP}/scripts/gitea-push.sh" drawplus-web "${WIMP}/image/push.sh" target/web
-      - if: github.ref == 'refs/heads/master'
+      - if: github.ref_name == 'master'
         run: bash "${WIMP}/scripts/testing-rollout.sh" drawplus
         env:
           TESTING_KUBECONFIG: ${{ secrets.TESTING_KUBECONFIG }}
