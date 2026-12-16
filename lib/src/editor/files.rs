@@ -218,6 +218,25 @@ mod tests {
     }
 
     #[test]
+    fn files_handed_over_open_like_the_open_command() {
+        let path = std::env::temp_dir().join(format!("drawplus-handed-{},aff", std::process::id()));
+        let empty = crate::drawfile::write(&crate::drawfile::Drawing::default());
+        std::fs::write(&path, empty).expect("temp file");
+        for modified in [false, true] {
+            let mut ed = test_editor();
+            if modified {
+                ed.doc.edit(|_| {});
+            }
+            let window = match (modified, wimp::app::View::open_file(&mut ed, &path)) {
+                (false, Action::Replace(window)) | (true, Action::Open(window)) => window,
+                (_, other) => panic!("modified {modified}: {other:?}"),
+            };
+            assert_eq!(window.title(), path.display().to_string());
+        }
+        std::fs::remove_file(&path).expect("cleanup");
+    }
+
+    #[test]
     fn open_replaces_untouched_windows_and_escape_cancels() {
         let path = std::env::temp_dir().join(format!("drawplus-open-{},aff", std::process::id()));
         let empty = crate::drawfile::write(&crate::drawfile::Drawing::default());

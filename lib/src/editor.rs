@@ -673,6 +673,12 @@ impl wimp::app::View for Editor {
         Some(Editor::new(Rc::clone(&self.config)))
     }
 
+    /// A drawing another application hands over, a file manager's double
+    /// click: in this window while it is untouched, else in a new one.
+    fn open_file(&mut self, path: &Path) -> Action {
+        self.open_window(path.to_owned())
+    }
+
     /// The drawing changed elsewhere, with its paper, grid, layers and
     /// settings; the window keeps its file, zoom and selection.
     fn absorb(&mut self, snapshot: &[u8]) -> bool {
