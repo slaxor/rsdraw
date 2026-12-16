@@ -57,6 +57,7 @@
         '';
         postInstall = ''
           install -Dm644 packaging/drawplus.desktop -t $out/share/applications
+          install -Dm644 packaging/icon.svg "$out/share/icons/hicolor/scalable/apps/drawplus.svg"
           install -Dm644 packaging/drawplus.xml -t $out/share/mime/packages
         '';
       };

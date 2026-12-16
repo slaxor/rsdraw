@@ -4,6 +4,7 @@ Name=drawplus
 GenericName=Vector drawing
 Comment=Draw files the RISC OS Draw and DrawPlus way
 Exec=drawplus %F
+Icon=drawplus
 Terminal=false
 Categories=Graphics;VectorGraphics;
 MimeType=application/x-drawfile;
