@@ -67,11 +67,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797354036,
-        "narHash": "sha256-qru8Rq6h74v/orUpPEZKHWGTgcaZO2JaGFm4oWVUzmA=",
+        "lastModified": 1797383511,
+        "narHash": "sha256-tzM4Lc0dpf4GwVbVvJGc4J8r5KBsa2weV99OWYxv6oI=",
         "ref": "refs/heads/master",
-        "rev": "c2837cecf5b901b0341e67557afbd6749aaa3286",
-        "revCount": 47,
+        "rev": "894645c0bb041dd8165d31a93d3994ae84428fe9",
+        "revCount": 53,
         "type": "git",
         "url": "https://git.int.m11s.de/slaxor/wimp"
       },
