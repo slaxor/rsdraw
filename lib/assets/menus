@@ -19,6 +19,7 @@
 	"Redo"		REDO
 
 .Misc "Misc"
+	"Info"		INFO
 	"Open..."		OPEN
 	"New drawing"		NEWFILE
 	"Print"		PRINT

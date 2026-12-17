@@ -24,7 +24,8 @@ const LIBRARY_FILE: &str = "library,810";
 const SETTINGS_FILE: &str = "settings";
 
 fn main() -> Result<(), Box<dyn Error>> {
-    crash::init(APP, env!("CARGO_PKG_VERSION"), CRASH_REPORTS);
+    let about = wimp::about!(APP);
+    crash::init(about.name, about.version, CRASH_REPORTS);
     let config = Rc::new(load_config()?);
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {

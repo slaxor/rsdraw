@@ -20,6 +20,8 @@ pub const DEFAULT_MENUS: &str = include_str!("../assets/menus");
 /// Shared configuration.
 pub struct Config {
     pub font: Font,
+    /// What the Info box says.
+    pub about: wimp::about::About,
     pub keys: Keymap,
     pub menus: MenuSet,
     pub fonts: Fonts,
@@ -60,6 +62,7 @@ impl Config {
     pub fn from_sources(keys: &str, menus: &str, fonts: Fonts) -> Result<Self, ConfigError> {
         Ok(Self {
             font: Font::spleen(),
+            about: wimp::about!("drawplus"),
             keys: Keymap::parse(keys).map_err(ConfigError::Keys)?,
             menus: MenuSet::parse(menus, &[]).map_err(ConfigError::Menus)?,
             fonts,

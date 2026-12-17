@@ -46,6 +46,7 @@
         pname = "drawplus";
         version = cargoToml.workspace.package.version;
         src = ./.;
+        env = wimp.lib.buildEnv self ./Cargo.lock cargoToml.workspace.package.version;
         cargoLock = {
           lockFile = ./Cargo.lock;
           outputHashes = builtins.fromJSON (builtins.readFile ./outputHashes.json);

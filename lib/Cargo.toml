@@ -3,6 +3,8 @@ name = "drawplus"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+homepage.workspace = true
 
 [dependencies]
 jpeg-decoder = { version = "0.3", default-features = false }

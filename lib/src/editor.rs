@@ -23,6 +23,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use tiny_skia::{Color, Pixmap};
+use wimp::about::InfoBox;
 use wimp::canvas::{Canvas, Rect};
 use wimp::dialog::Dialog;
 use wimp::filepicker::FilePicker;
@@ -69,6 +70,7 @@ pub struct Editor {
     popups: Popups,
     prompt: Option<Prompt>,
     closing: Option<Dialog<Closing>>,
+    info: InfoBox,
     message: Option<String>,
     focused: bool,
     /// Paper, grid and zoom settings, saved in the file's options object.
@@ -172,6 +174,7 @@ impl Editor {
             popups: Popups::default(),
             prompt: None,
             closing: None,
+            info: InfoBox::default(),
             message: None,
             focused: true,
             options,
@@ -217,6 +220,10 @@ impl Editor {
 
     /// Handles one input event.
     pub fn handle(&mut self, input: Input) -> Action {
+        let bounds = Rect::new(0, 0, self.layout.w, self.layout.h);
+        if let Some(action) = self.info.handle(input, bounds, &self.config.font) {
+            return action;
+        }
         if !matches!(input, Input::Resize { .. } | Input::Focus(_))
             && let Some(action) = self
                 .closing_input(input)
@@ -527,6 +534,8 @@ impl Editor {
         self.popups.draw(canvas, &config.font);
         self.draw_picker(canvas);
         self.draw_closing(canvas);
+        let bounds = Rect::new(0, 0, self.layout.w, self.layout.h);
+        self.info.draw(canvas, bounds, &self.config.font);
     }
 
     fn draw_drawing(&self, canvas: &mut Canvas) {

@@ -114,4 +114,17 @@ mod tests {
     fn unmodified_drawings_just_close() {
         assert_eq!(test_editor().handle(Input::CloseRequest), Action::Close);
     }
+
+    #[test]
+    fn info_shows_until_ok() {
+        let mut ed = test_editor();
+        let info = wimp::command::parse("INFO").expect("a command");
+        assert_eq!(ed.run(&info), Action::Redraw);
+        assert!(ed.info.is_open());
+        assert_eq!(
+            ed.handle(Input::Key(Stroke::plain(Key::Return))),
+            Action::Redraw
+        );
+        assert!(!ed.info.is_open());
+    }
 }
