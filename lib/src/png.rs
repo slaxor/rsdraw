@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! A minimal PNG writer: 8-bit RGBA, no filtering, deflate's stored
 //! blocks. Files are large but need no compression code; good for
 //! sprites inside SVG files and for exports that are compressed anyway.

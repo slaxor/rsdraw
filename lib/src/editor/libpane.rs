@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The library pane at the right of the window: every library object as
 //! a picture with its name. Select on one picks it up to place, Menu on
 //! one offers to rename or delete it, the wheel scrolls.

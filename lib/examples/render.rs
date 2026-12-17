@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Renders a Draw file to a PPM image, `pixels` wide:
 //! `cargo run -p drawplus --example render -- in,aff out.ppm [pixels]`
 

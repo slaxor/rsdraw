@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! DrawPlus style layers: every top-level object sits on one of 32
 //! layers, kept in bits 8 to 12 of its object type word as DrawPlus does,
 //! so DrawPlus sees the same layers. Layers can be hidden or locked.

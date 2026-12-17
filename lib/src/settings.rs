@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Defaults kept between runs, in a small text file: one `name value`
 //! per line, `|` starts a comment. Drawings without settings of their own
 //! use them; new drawings start with their paper and grid.

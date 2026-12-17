@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Editing the points of one path: double-click a path with the Select
 //! tool, then drag anchors and control points, Adjust-click on a segment
 //! to add a point, Delete to remove the chosen one, Escape to finish.

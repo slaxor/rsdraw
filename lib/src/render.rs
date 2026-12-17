@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Rendering a drawing into an anti-aliased pixmap with tiny-skia.
 //! Geometry stays in draw units; one transform maps it to device pixels.
 

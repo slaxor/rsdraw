@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Scrolling: arrows, wells, slider drags and the wheel. The scrollable
 //! area is the paper plus wherever objects lie outside it; extents are
 //! measured in logical pixels at the current zoom.

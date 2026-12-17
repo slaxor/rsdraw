@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Text objects as outlines in draw units: glyphs of an outline font, or
 //! the bitmap system font drawn as little squares where no outline font
 //! is found (font 0 is the system font in Draw).

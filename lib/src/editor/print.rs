@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Printing: the PDF of the paper goes to the print command of the
 //! settings, `lp -o print-scaling=none` unless changed, which prints it
 //! at true size.

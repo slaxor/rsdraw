@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Rulers along the top and left of the drawing area, and measurements
 //! in the status line, both in the chosen units.
 

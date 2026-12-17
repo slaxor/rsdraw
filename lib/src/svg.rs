@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Writing a drawing as SVG from its [vector pieces](crate::vector):
 //! paths keep their style, text and text areas are outlines, sprites are
 //! embedded as PNG and JPEGs as they are. Coordinates are in points, the

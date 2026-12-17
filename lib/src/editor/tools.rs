@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The toolbox and what the mouse does in the drawing area with each
 //! tool: selecting, moving and scaling objects, entering lines, curves,
 //! rectangles, ellipses and text.

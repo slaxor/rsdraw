@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Help text for `--help`: mouse use, the tools, key bindings and every
 //! command.
 

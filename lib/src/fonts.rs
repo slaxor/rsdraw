@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Outline fonts for Draw text. RISC OS names like `Homerton.Bold.Oblique`
 //! map to a generic family (Homerton sans, Trinity serif, Corpus mono)
 //! plus weight and slant, and those to a font file on this system:

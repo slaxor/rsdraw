@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The status line as a prompt: angles, names, grid settings, typed into
 //! a text field after the question.
 

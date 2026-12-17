@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The object library in a window: storing the selection under a name,
 //! and carrying a library object with the pointer to place copies.
 

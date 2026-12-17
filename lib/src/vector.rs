@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! A drawing as vector pieces for export: shapes with their fill and
 //! outline, and pictures with where they go, all in draw units. Text and
 //! text areas become the outlines of the glyphs drawplus draws, so the

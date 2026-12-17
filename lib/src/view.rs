@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Mapping between draw units and window pixels: zoom and scroll.
 //!
 //! At 1:1, one logical pixel is two OS units (512 draw units), as on a

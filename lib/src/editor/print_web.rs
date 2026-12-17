@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Printing in the browser: the PDF of the paper opens in a new tab,
 //! whose viewer prints it. Print scaling there must be off (actual size)
 //! for true size.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The box that asks before closing a modified drawing: Discard closes,
 //! Cancel keeps the window, Save saves (through the file picker when the
 //! drawing has no name yet) and closes once the drawing is saved.

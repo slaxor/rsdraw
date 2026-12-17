@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! A window onto a drawing: furniture, toolbox, drawing area and status
 //! line. Turns [`Input`] into edits and [`Action`]s for the front end,
 //! and draws itself into a [`Canvas`].

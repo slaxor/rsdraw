@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Reads Draw files and checks that writing them back loses nothing:
 //! `cargo run -p drawplus --example roundtrip -- file...`. Bytes may only
 //! differ in the padding after strings, which RISC OS Draw leaves unset.

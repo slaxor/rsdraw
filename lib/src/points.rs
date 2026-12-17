@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Editing the points of a path: moving anchors and control points,
 //! adding and deleting points, turning segments into lines or curves.
 //!

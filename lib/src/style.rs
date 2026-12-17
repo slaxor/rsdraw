@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Line, fill and text style: the defaults for new objects, and changes
 //! applied to selected ones.
 

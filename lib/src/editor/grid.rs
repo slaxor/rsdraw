@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The grid: its spacing and divisions, drawing it, and setting it.
 
 use wimp::canvas::{Canvas, Rect};

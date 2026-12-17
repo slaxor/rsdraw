@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! A drawing being edited: where it is saved, whether it changed, and
 //! undo history as whole snapshots (drawings are small).
 

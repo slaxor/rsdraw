@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! drawplus: windows for Draw files, one [`Editor`] each.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 

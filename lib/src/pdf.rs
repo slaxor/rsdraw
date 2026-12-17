@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Writing a drawing as a one-page PDF from its [vector
 //! pieces](crate::vector): the page is the paper at true size, with the
 //! drawing where it sits on the paper, ready to print 1:1. PDF and Draw

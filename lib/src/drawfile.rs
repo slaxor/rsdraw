@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! RISC OS Draw files (filetype &AFF): parsing and writing.
 //!
 //! All numbers are little-endian 32-bit words. Coordinates are draw units,

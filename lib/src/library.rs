@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The object library of DrawPlus and Vector: named objects kept apart
 //! from any drawing, to place into drawings again and again. It is saved
 //! as a DrawLib file (filetype &810): a Draw file whose objects are

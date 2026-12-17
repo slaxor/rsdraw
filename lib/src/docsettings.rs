@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Settings that belong to a drawing, kept inside its Draw file in an
 //! object of drawplus' own (type [`KIND`]) that other programs skip as
 //! an unknown object: `name value` lines like the settings file. Paper,

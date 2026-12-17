@@ -99,5 +99,6 @@ just render some,aff out.ppm 1200
 
 ## License
 
-GPLv3, see [LICENSE](./LICENSE). The bundled Spleen font is BSD-2, see
+GPL-3.0-only, see [LICENSE](./LICENSE); trademark term and notices in
+[NOTICE](./NOTICE). The bundled Spleen font is BSD-2, see
 [LICENSE.spleen](./LICENSE.spleen).

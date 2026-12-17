@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Changing objects: moving, scaling, recomputing bounding boxes, and
 //! building new paths for the drawing tools.
 

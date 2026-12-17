@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Text areas (object type 9): text with `\` escape sequences flowed
 //! into columns. This handles the common escapes; underlining, vertical
 //! moves and background colours are read and ignored.
