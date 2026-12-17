@@ -2076,7 +2076,7 @@ dependencies = [
 [[package]]
 name = "wimp"
 version = "0.2.3"
-source = "git+https://git.int.m11s.de/slaxor/wimp#78bc9011307eb8d1c515686887fb5113be5fb0e6"
+source = "git+https://git.int.m11s.de/slaxor/wimp#611957d09ae7d50c38e5bdc837a66516d70f4478"
 dependencies = [
  "aes-gcm",
  "arboard",
@@ -2088,6 +2088,7 @@ dependencies = [
  "softbuffer",
  "ureq",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
  "web-time",
  "winit",
