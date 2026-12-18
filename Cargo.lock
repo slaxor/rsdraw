@@ -426,7 +426,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
 name = "drawplus"
-version = "1.1.9"
+version = "1.1.10"
 dependencies = [
  "jpeg-decoder",
  "tiny-skia",
@@ -436,7 +436,7 @@ dependencies = [
 
 [[package]]
 name = "drawplus-gui"
-version = "1.1.9"
+version = "1.1.10"
 dependencies = [
  "drawplus",
  "wimp",
