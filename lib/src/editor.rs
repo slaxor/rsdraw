@@ -718,6 +718,15 @@ impl wimp::app::View for Editor {
         true
     }
 
+    /// The open file picker lists `dir` once a shared session's host
+    /// lent its files.
+    fn files_arrived(&mut self, dir: &Path) -> Action {
+        if let Some((picker, _)) = &mut self.picker {
+            picker.files_arrived(dir);
+        }
+        Action::None
+    }
+
     /// The drawing as it would be saved, unsaved changes included.
     fn snapshot(&self) -> Option<Vec<u8>> {
         let mut drawing = self.doc.drawing.clone();
