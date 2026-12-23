@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! Settings that belong to a drawing, kept inside its Draw file in an
-//! object of drawplus' own (type [`KIND`]) that other programs skip as
+//! object of rsdraw' own (type [`KIND`]) that other programs skip as
 //! an unknown object: `name value` lines like the settings file. Paper,
 //! grid and zoom live in Draw's own options object instead. What a
 //! drawing does not set comes from the defaults.
@@ -8,8 +8,8 @@
 use crate::drawfile::{Bbox, Drawing, Object, Opaque};
 use crate::units::Unit;
 
-/// Object type of the settings object. Not registered with RISC OS
-/// Open; next to the layer names object.
+/// Object type of the settings object. Not a registered
+/// type; next to the layer names object.
 pub const KIND: u32 = 0x4D;
 
 /// What a drawing keeps about how it is shown.

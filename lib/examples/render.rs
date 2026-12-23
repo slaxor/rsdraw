@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! Renders a Draw file to a PPM image, `pixels` wide:
-//! `cargo run -p drawplus --example render -- in,aff out.ppm [pixels]`
+//! `cargo run -p rsdraw --example render -- in,aff out.ppm [pixels]`
 
 use std::error::Error;
 
-use drawplus::drawfile;
-use drawplus::fonts::Fonts;
-use drawplus::render::{self, Typeface};
+use rsdraw::drawfile;
+use rsdraw::fonts::Fonts;
+use rsdraw::render::{self, Typeface};
 use tiny_skia::{Color, Pixmap, Transform};
 use wimp::font::Font;
 

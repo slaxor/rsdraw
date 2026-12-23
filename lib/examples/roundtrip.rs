@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! Reads Draw files and checks that writing them back loses nothing:
-//! `cargo run -p drawplus --example roundtrip -- file...`. Bytes may only
-//! differ in the padding after strings, which RISC OS Draw leaves unset.
+//! `cargo run -p rsdraw --example roundtrip -- file...`. Bytes may only
+//! differ in the padding after strings, which other Draw editors leave unset.
 
 use std::process::ExitCode;
 
@@ -27,9 +27,9 @@ fn main() -> ExitCode {
 }
 
 fn check(bytes: &[u8]) -> Result<String, String> {
-    let drawing = drawplus::drawfile::parse(bytes).map_err(|e| e.to_string())?;
-    let written = drawplus::drawfile::write(&drawing);
-    let reread = drawplus::drawfile::parse(&written).map_err(|e| e.to_string())?;
+    let drawing = rsdraw::drawfile::parse(bytes).map_err(|e| e.to_string())?;
+    let written = rsdraw::drawfile::write(&drawing);
+    let reread = rsdraw::drawfile::parse(&written).map_err(|e| e.to_string())?;
     if reread != drawing {
         return Err("objects change when written".into());
     }

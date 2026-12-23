@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! drawplus: a RISC OS Draw style vector editor core, toolkit independent.
+//! rsdraw: a vector editor core for Draw files, toolkit independent.
 //!
 //! [`drawfile`] reads and writes Draw files, [`render`] draws them with
 //! anti-aliasing, [`edit`] changes objects, [`document`] keeps history.

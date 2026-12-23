@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! Outline fonts for Draw text. RISC OS names like `Homerton.Bold.Oblique`
+//! Outline fonts for Draw text. Draw files name fonts like `Homerton.Bold.Oblique`
 //! map to a generic family (Homerton sans, Trinity serif, Corpus mono)
 //! plus weight and slant, and those to a font file on this system:
 //! through `fc-match` where fontconfig exists, else from well-known paths.
@@ -18,7 +18,7 @@ pub enum Family {
     Mono,
 }
 
-/// What a RISC OS font name asks for.
+/// What a font name in a Draw file asks for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Query {
     pub family: Family,
@@ -27,8 +27,8 @@ pub struct Query {
 }
 
 impl Query {
-    /// Reads a RISC OS font name; unknown families count as sans.
-    pub fn from_riscos(name: &str) -> Query {
+    /// Reads a font name of a Draw file; unknown families count as sans.
+    pub fn from_draw_name(name: &str) -> Query {
         let mut parts = name.split('.');
         let family = match parts.next().unwrap_or_default() {
             "Trinity" | "Times" | "NewHall" => Family::Serif,
@@ -71,7 +71,7 @@ impl FontData {
 
 type Finder = Box<dyn Fn(&Query) -> Option<PathBuf>>;
 
-/// Font files by RISC OS name, loaded on first use.
+/// Font files by the names Draw files use, loaded on first use.
 pub struct Fonts {
     find: Finder,
     loaded: RefCell<HashMap<Query, Option<Rc<FontData>>>>,
@@ -96,9 +96,9 @@ impl Fonts {
         }
     }
 
-    /// The font file for a RISC OS font name, if there is one.
-    pub fn get(&self, riscos_name: &str) -> Option<Rc<FontData>> {
-        let query = Query::from_riscos(riscos_name);
+    /// The font file for a font name of a Draw file, if there is one.
+    pub fn get(&self, draw_name: &str) -> Option<Rc<FontData>> {
+        let query = Query::from_draw_name(draw_name);
         self.loaded
             .borrow_mut()
             .entry(query)
@@ -115,7 +115,7 @@ fn load(path: &Path) -> Option<Rc<FontData>> {
             usable.then(|| Rc::new(data))
         }
         Err(e) => {
-            eprintln!("drawplus: {}: {e}", path.display());
+            eprintln!("rsdraw: {}: {e}", path.display());
             None
         }
     }
@@ -156,7 +156,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn riscos_names_become_queries() {
+    fn draw_font_names_become_queries() {
         let q = |family, bold, italic| Query {
             family,
             bold,
@@ -182,7 +182,7 @@ mod tests {
             ("Sidney", q(Family::Sans, false, false), "sans"),
         ];
         for (name, want, pattern) in cases {
-            let got = Query::from_riscos(name);
+            let got = Query::from_draw_name(name);
             assert_eq!(got, want, "{name}");
             assert_eq!(got.pattern(), pattern, "{name}");
         }
@@ -190,7 +190,7 @@ mod tests {
 
     #[test]
     fn well_known_paths_follow_style() {
-        let q = Query::from_riscos("Trinity.Bold.Italic");
+        let q = Query::from_draw_name("Trinity.Bold.Italic");
         let paths = well_known_paths(&q);
         let want = [
             r"C:\Windows\Fonts\timesbi.ttf",

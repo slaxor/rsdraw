@@ -242,7 +242,7 @@ mod tests {
 
     #[test]
     fn make_default_sets_what_new_drawings_get() {
-        let path = std::env::temp_dir().join(format!("drawplus-settings-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-settings-{}", std::process::id()));
         let mut ed = test_editor();
         ed.config.settings.borrow_mut().path = Some(path.clone());
         run_str(&mut ed, "UNITS \"in\"");
@@ -274,7 +274,7 @@ mod tests {
 
     #[test]
     fn a_drawing_keeps_its_settings() {
-        let path = std::env::temp_dir().join(format!("drawplus-units-{},aff", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-units-{},aff", std::process::id()));
         let mut ed = test_editor();
         ed.doc.path = Some(path.clone());
         run_str(&mut ed, "UNITS \"in\"");

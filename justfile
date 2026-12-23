@@ -19,13 +19,13 @@ fix:
     cargo fmt --all
 
 run *args:
-    cargo run -p drawplus-gui -- {{ args }}
+    cargo run -p rsdraw-gui -- {{ args }}
 
 render in out="out.ppm" width="800":
-    cargo run --release -p drawplus --example render -- {{ in }} {{ out }} {{ width }}
+    cargo run --release -p rsdraw --example render -- {{ in }} {{ out }} {{ width }}
 
 roundtrip +files:
-    cargo run -p drawplus --example roundtrip -- {{ files }}
+    cargo run -p rsdraw --example roundtrip -- {{ files }}
 
 # Sets the version in Cargo.toml and Cargo.lock and refreshes outputHashes.json.
 bump version='patch':
@@ -46,7 +46,7 @@ wimp:
 
 # Builds the browser version into target/web.
 web:
-    bash "$(just wimp-dir)/scripts/web.sh" drawplus-gui drawplus
+    bash "$(just wimp-dir)/scripts/web.sh" rsdraw-gui rsdraw
 
 # wimp's checkout, where the scripts are that wimp's applications share.
 [private]

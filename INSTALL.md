@@ -1,14 +1,14 @@
-# Installing drawplus
+# Installing rsdraw
 
-Every release on <https://git.int.m11s.de/slaxor/drawplus/releases> carries:
+Every release on <https://git.int.m11s.de/slaxor/rsdraw/releases> carries:
 
 | System | File | Install with |
 | --- | --- | --- |
-| Debian, Ubuntu | `drawplus_<version>_amd64.deb` (or `arm64`) | `sudo apt install ./drawplus_<version>_amd64.deb` |
-| Fedora, openSUSE | `drawplus-<version>-1.x86_64.rpm` (or `aarch64`) | `sudo dnf install ./drawplus-<version>-1.x86_64.rpm` |
-| Arch | `drawplus-<version>-1-x86_64.pkg.tar.zst` (or `aarch64`) | `sudo pacman -U ./drawplus-<version>-1-x86_64.pkg.tar.zst` |
-| Windows | `drawplus-<version>-windows-x64-setup.exe` | run it |
-| anything else | `drawplus-v<version>-<target>.tar.gz` / `.zip` | unpack, run `drawplus` |
+| Debian, Ubuntu | `rsdraw_<version>_amd64.deb` (or `arm64`) | `sudo apt install ./rsdraw_<version>_amd64.deb` |
+| Fedora, openSUSE | `rsdraw-<version>-1.x86_64.rpm` (or `aarch64`) | `sudo dnf install ./rsdraw-<version>-1.x86_64.rpm` |
+| Arch | `rsdraw-<version>-1-x86_64.pkg.tar.zst` (or `aarch64`) | `sudo pacman -U ./rsdraw-<version>-1-x86_64.pkg.tar.zst` |
+| Windows | `rsdraw-<version>-windows-x64-setup.exe` | run it |
+| anything else | `rsdraw-v<version>-<target>.tar.gz` / `.zip` | unpack, run `rsdraw` |
 
 `SHA256SUMS` lists the checksums: `sha256sum --check --ignore-missing SHA256SUMS`.
 
@@ -19,7 +19,7 @@ There is no ready-made macOS build. With Rust installed
 (<https://rustup.rs>):
 
 ```sh
-cargo install --locked --git https://git.int.m11s.de/slaxor/drawplus drawplus-gui
+cargo install --locked --git https://git.int.m11s.de/slaxor/rsdraw rsdraw-gui
 ```
 
 ## Nix
@@ -27,31 +27,31 @@ cargo install --locked --git https://git.int.m11s.de/slaxor/drawplus drawplus-gu
 Run it without installing:
 
 ```sh
-nix run git+https://git.int.m11s.de/slaxor/drawplus
+nix run git+https://git.int.m11s.de/slaxor/rsdraw
 ```
 
 Install it into your profile:
 
 ```sh
-nix profile install git+https://git.int.m11s.de/slaxor/drawplus
+nix profile install git+https://git.int.m11s.de/slaxor/rsdraw
 ```
 
 Or take it into a NixOS or Home Manager flake:
 
 ```nix
 {
-  inputs.drawplus.url = "git+https://git.int.m11s.de/slaxor/drawplus";
+  inputs.rsdraw.url = "git+https://git.int.m11s.de/slaxor/rsdraw";
 
   # NixOS
-  environment.systemPackages = [ inputs.drawplus.packages.x86_64-linux.default ];
+  environment.systemPackages = [ inputs.rsdraw.packages.x86_64-linux.default ];
   # Home Manager
-  home.packages = [ inputs.drawplus.packages.x86_64-linux.default ];
+  home.packages = [ inputs.rsdraw.packages.x86_64-linux.default ];
 }
 ```
 
 ## In the browser
 
-<https://drawplus.m11s.de/> runs the version of the latest release.
+<https://rsdraw.m11s.de/> runs the version of the latest release.
 Its files stay in the browser (local storage, a few MB) under
 `/home`:
 

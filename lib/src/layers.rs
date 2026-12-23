@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! DrawPlus style layers: every top-level object sits on one of 32
-//! layers, kept in bits 8 to 12 of its object type word as DrawPlus does,
-//! so DrawPlus sees the same layers. Layers can be hidden or locked.
+//! Layers: every top-level object sits on one of 32 layers, kept in bits
+//! 8 to 12 of its object type word as older Draw editors do, so they see
+//! the same layers. Layers can be hidden or locked.
 //!
-//! DrawPlus keeps layer names in its settings object, whose format is not
-//! published, so drawplus stores names, the hidden and locked flags and
+//! Those editors keep layer names in a settings object whose format is not
+//! published, so rsdraw stores names, the hidden and locked flags and
 //! the current layer in an object of its own (type [`NAMES_KIND`]),
 //! which other programs skip as an unknown object.
 
@@ -12,8 +12,8 @@ use crate::drawfile::{Bbox, Drawing, Object, Opaque};
 
 /// Number of layers.
 pub const COUNT: u8 = 32;
-/// Object type of the layer names object. Not registered with RISC OS
-/// Open; chosen to stay clear of the documented types.
+/// Object type of the layer names object. Not a registered
+/// type; chosen to stay clear of the documented types.
 pub const NAMES_KIND: u32 = 0x4C;
 
 const HIDDEN: u8 = 1;

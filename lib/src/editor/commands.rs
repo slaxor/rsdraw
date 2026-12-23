@@ -33,11 +33,11 @@ const fn cmd(name: &'static str, help: &'static str, run: Handler) -> Command {
     Command { name, help, run }
 }
 
-/// Every command drawplus knows.
+/// Every command rsdraw knows.
 pub static COMMANDS: &[Command] = &[
     cmd(
         "INFO",
-        "Which drawplus this is: version, authors, license",
+        "Which rsdraw this is: version, authors, license",
         |ed, _| {
             ed.info.open(&ed.config.about);
             Action::Redraw
@@ -281,16 +281,12 @@ pub static COMMANDS: &[Command] = &[
             _ => None,
         })
     }),
-    cmd(
-        "FONT",
-        "Font by RISC OS name, e.g. \"Trinity.Bold\"",
-        |ed, call| {
-            style_cmd(ed, call, |a| match a {
-                Some(Arg::Str(s)) if !s.is_empty() => Some(Change::Font(s.clone())),
-                _ => None,
-            })
-        },
-    ),
+    cmd("FONT", "Font by name, e.g. \"Trinity.Bold\"", |ed, call| {
+        style_cmd(ed, call, |a| match a {
+            Some(Arg::Str(s)) if !s.is_empty() => Some(Change::Font(s.clone())),
+            _ => None,
+        })
+    }),
     cmd("FONTSIZE", "Font size in points", |ed, call| {
         style_cmd(ed, call, |a| {
             int(a)
@@ -1192,7 +1188,7 @@ mod tests {
 
     #[test]
     fn layers_are_saved_with_the_drawing() {
-        let path = std::env::temp_dir().join(format!("drawplus-layers-{},aff", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-layers-{},aff", std::process::id()));
         let mut ed = with_rectangles(2);
         ed.doc.path = Some(path.clone());
         ed.selection = vec![0];

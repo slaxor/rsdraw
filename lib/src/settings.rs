@@ -124,7 +124,7 @@ impl Settings {
             ("gridlock", on(o.grid_locked).into()),
             ("print", self.print.clone()),
         ];
-        let mut text = String::from("| drawplus defaults, written by drawplus\n");
+        let mut text = String::from("| rsdraw defaults, written by rsdraw\n");
         for (name, value) in lines {
             text.push_str(&format!("{name} {value}\n"));
         }

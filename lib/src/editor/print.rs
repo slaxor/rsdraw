@@ -14,13 +14,13 @@ impl Editor {
         let Some(program) = words.next() else {
             return self.say("No print command in the settings");
         };
-        let path = std::env::temp_dir().join(format!("drawplus-print-{}.pdf", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-print-{}.pdf", std::process::id()));
         if let Err(e) = std::fs::write(&path, self.pdf()) {
             return self.say(format!("{}: {e}", path.display()));
         }
         let run = Command::new(program).args(words).arg(&path).output();
         if let Err(e) = std::fs::remove_file(&path) {
-            eprintln!("drawplus: {}: {e}", path.display());
+            eprintln!("rsdraw: {}: {e}", path.display());
         }
         match run {
             Ok(out) if out.status.success() => self.say(format!("Sent to {program}")),
@@ -46,7 +46,7 @@ mod tests {
         let cases = [
             ("true", "Sent to true"),
             ("false", "false: failed"),
-            ("drawplus-no-such-printer", "drawplus-no-such-printer: "),
+            ("rsdraw-no-such-printer", "rsdraw-no-such-printer: "),
             ("", "No print command in the settings"),
         ];
         for (command, said) in cases {

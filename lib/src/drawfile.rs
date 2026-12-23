@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! RISC OS Draw files (filetype &AFF): parsing and writing.
+//! Draw files (filetype &AFF): parsing and writing.
 //!
 //! All numbers are little-endian 32-bit words. Coordinates are draw units,
 //! 1/640 of a point (46080 per inch), with y pointing up. Objects this
@@ -9,7 +9,7 @@
 
 use std::fmt;
 
-/// The RISC OS filetype of Draw files, DrawFile.
+/// The filetype of Draw files, DrawFile.
 pub const FILETYPE: u16 = 0xAFF;
 
 /// Draw units per inch.
@@ -166,7 +166,7 @@ pub struct Dash {
 /// A path object.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Path {
-    /// The object type word above its low byte: the DrawPlus layer in
+    /// The object type word above its low byte: the layer in
     /// bits 0 to 4, other programs' flags above.
     pub high: u32,
     pub bbox: Bbox,
@@ -243,7 +243,7 @@ impl Transform {
 /// A text object, possibly transformed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Text {
-    /// The object type word above its low byte: the DrawPlus layer in
+    /// The object type word above its low byte: the layer in
     /// bits 0 to 4, other programs' flags above.
     pub high: u32,
     pub bbox: Bbox,
@@ -280,7 +280,7 @@ impl Text {
 /// A group of objects.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Group {
-    /// The object type word above its low byte: the DrawPlus layer in
+    /// The object type word above its low byte: the layer in
     /// bits 0 to 4, other programs' flags above.
     pub high: u32,
     pub bbox: Bbox,
@@ -292,7 +292,7 @@ pub struct Group {
 /// An object with a tag word and extra data from another program.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Tagged {
-    /// The object type word above its low byte: the DrawPlus layer in
+    /// The object type word above its low byte: the layer in
     /// bits 0 to 4, other programs' flags above.
     pub high: u32,
     pub bbox: Bbox,
@@ -304,7 +304,7 @@ pub struct Tagged {
 /// An object kept as it was read.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Opaque {
-    /// The object type word above its low byte: the DrawPlus layer in
+    /// The object type word above its low byte: the layer in
     /// bits 0 to 4, other programs' flags above.
     pub high: u32,
     pub kind: u32,
@@ -379,12 +379,12 @@ impl Object {
         }
     }
 
-    /// The DrawPlus layer, 0 to 31.
+    /// The layer, 0 to 31.
     pub fn layer(&self) -> u8 {
         (self.high() & 0x1F) as u8
     }
 
-    /// Moves the object to DrawPlus layer `layer` (0 to 31).
+    /// Moves the object to layer `layer` (0 to 31).
     pub fn set_layer(&mut self, layer: u8) {
         self.set_high(self.high() & !0x1F | u32::from(layer & 0x1F));
     }
@@ -526,7 +526,7 @@ impl Default for Drawing {
     fn default() -> Self {
         Drawing {
             version: (201, 0),
-            creator: *b"DrawPlus    ",
+            creator: *b"rsdraw      ",
             bbox: Bbox::default(),
             objects: Vec::new(),
         }
@@ -1161,7 +1161,7 @@ mod tests {
     }
 
     #[test]
-    fn options_round_trip_and_read_riscos_doubles() {
+    fn options_round_trip_and_read_stored_doubles() {
         let o = Options {
             paper: 3,
             landscape: true,

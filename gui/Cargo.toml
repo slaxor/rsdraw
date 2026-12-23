@@ -1,5 +1,5 @@
 [package]
-name = "drawplus-gui"
+name = "rsdraw-gui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -7,10 +7,10 @@ authors.workspace = true
 homepage.workspace = true
 
 [[bin]]
-name = "drawplus"
+name = "rsdraw"
 path = "src/main.rs"
 
 [dependencies]
-drawplus = { version = "1.1.0", path = "../lib" }
+rsdraw = { version = "1.1.0", path = "../lib" }
 winit = { version = "0.30.13", default-features = false, features = ["wayland", "wayland-dlopen", "x11", "rwh_06"] }
 wimp = { workspace = true, features = ["winit"] }

@@ -8,7 +8,7 @@ use super::commands::COMMANDS;
 use crate::config::Config;
 
 const MOUSE: &str = "\
-Mouse: Select (left), Menu (middle), Adjust (right), as on RISC OS.
+Mouse: Select (left), Menu (middle), Adjust (right).
   Menu anywhere opens the window menu; Adjust on an entry keeps it open.
   Select tool: click selects, drag moves, Adjust adds or removes objects,
   dragging empty space selects what lies inside. The handle at the bottom
@@ -34,7 +34,7 @@ pub fn text(config: &Config) -> String {
         let calls = wimp::command::render(calls);
         writeln!(out, "  {:<10} {calls}", stroke.to_string()).expect("writing to a String");
     }
-    out.push_str("\nCommands (keys and menus files in ~/.config/drawplus):\n");
+    out.push_str("\nCommands (keys and menus files in ~/.config/rsdraw):\n");
     for c in COMMANDS {
         writeln!(out, "  {:<12} {}", c.name, c.help).expect("writing to a String");
     }

@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! drawplus: windows for Draw files, one [`Editor`] each.
+//! rsdraw: windows for Draw files, one [`Editor`] each.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 use std::error::Error;
 use std::path::PathBuf;
 use std::rc::Rc;
 
-use drawplus::config::{self, Config};
-use drawplus::editor::Editor;
-use drawplus::fonts::Fonts;
-use drawplus::library::Library;
-use drawplus::settings::Settings;
+use rsdraw::config::{self, Config};
+use rsdraw::editor::Editor;
+use rsdraw::fonts::Fonts;
+use rsdraw::library::Library;
+use rsdraw::settings::Settings;
 use wimp::crash::{self, Destination};
 use wimp::frontend;
 
-const APP: &str = "drawplus";
+const APP: &str = "rsdraw";
 /// Where crash reports go: release builds get it from the CI (variables
 /// CRASH_REPORTS_ENDPOINT, _BUCKET, _KEY_ID, secret _SECRET); others
 /// keep reports on disk.
@@ -88,7 +88,7 @@ fn load_settings() -> Settings {
 }
 
 /// The library kept in the config directory. One that cannot be read is
-/// left alone: drawplus starts with an empty library not tied to it.
+/// left alone: rsdraw starts with an empty library not tied to it.
 fn load_library() -> Library {
     let Some(path) = frontend::config_dir(APP).map(|d| d.join(LIBRARY_FILE)) else {
         return Library::default();

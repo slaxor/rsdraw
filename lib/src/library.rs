@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! The object library of DrawPlus and Vector: named objects kept apart
+//! The object library, in the DrawLib format older Draw editors share: named objects kept apart
 //! from any drawing, to place into drawings again and again. It is saved
 //! as a DrawLib file (filetype &810): a Draw file whose objects are
 //! library objects (type 100), each a name of up to 20 characters, the
@@ -12,11 +12,11 @@ use std::path::{Path, PathBuf};
 use crate::drawfile::{self, Drawing, FontTable, Object, Opaque};
 use crate::edit;
 
-/// The RISC OS filetype of library files, DrawLib.
+/// The filetype of library files, DrawLib.
 pub const FILETYPE: u16 = 0x810;
 /// Object type of a library object.
 pub const KIND: u32 = 100;
-/// Longest name DrawPlus keeps.
+/// Longest name the DrawLib format keeps.
 pub const NAME_LEN: usize = 20;
 /// The name and its NUL, padded to a word.
 const NAME_FIELD: usize = 24;
@@ -185,7 +185,7 @@ impl Library {
     }
 }
 
-/// Whether DrawPlus could keep `name`, and commands can quote it.
+/// Whether the DrawLib format can keep `name`, and commands can quote it.
 fn check_name(name: &str) -> Result<(), String> {
     let printable = name
         .chars()
@@ -262,7 +262,7 @@ mod tests {
     }
 
     #[test]
-    fn names_fit_drawplus() {
+    fn names_fit_the_format() {
         let cases = [
             ("R 0805", true),
             ("abcdefghijklmnopqrst", true),

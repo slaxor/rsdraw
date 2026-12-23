@@ -199,7 +199,7 @@ mod tests {
 
     #[test]
     fn save_writes_the_file_and_names_the_window() {
-        let typed_name = std::env::temp_dir().join(format!("drawplus-pick-{}", std::process::id()));
+        let typed_name = std::env::temp_dir().join(format!("rsdraw-pick-{}", std::process::id()));
         let path = wimp::filetype::with(&typed_name, drawfile::FILETYPE);
         let mut ed = test_editor();
         run_str(&mut ed, "QUICKSAVE");
@@ -223,7 +223,7 @@ mod tests {
 
     #[test]
     fn files_handed_over_open_like_the_open_command() {
-        let path = std::env::temp_dir().join(format!("drawplus-handed-{},aff", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-handed-{},aff", std::process::id()));
         let empty = crate::drawfile::write(&crate::drawfile::Drawing::default());
         std::fs::write(&path, empty).expect("temp file");
         for modified in [false, true] {
@@ -242,7 +242,7 @@ mod tests {
 
     #[test]
     fn open_replaces_untouched_windows_and_escape_cancels() {
-        let path = std::env::temp_dir().join(format!("drawplus-open-{},aff", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-open-{},aff", std::process::id()));
         let empty = crate::drawfile::write(&crate::drawfile::Drawing::default());
         std::fs::write(&path, empty).expect("temp file");
         for modified in [false, true] {
@@ -291,7 +291,7 @@ mod tests {
 
     #[test]
     fn export_writes_svg() {
-        let path = std::env::temp_dir().join(format!("drawplus-export-{}.svg", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-export-{}.svg", std::process::id()));
         let mut ed = test_editor();
         run_str(&mut ed, "EXPORTSVG");
         ed.handle(Input::Key(Stroke {

@@ -1,6 +1,6 @@
-| drawplus default menus, in the syntax of Zap's Menus source files.
-| Only commands drawplus implements appear here; a test keeps it that way.
-| Override with ~/.config/drawplus/menus
+| rsdraw default menus, in wimp's Menus syntax.
+| Only commands rsdraw implements appear here; a test keeps it that way.
+| Override with ~/.config/rsdraw/menus
 
 .Draw.Window "Draw"
 	"Misc"		> .Misc

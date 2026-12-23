@@ -153,7 +153,7 @@ mod tests {
 
     #[test]
     fn saving_fits_the_box_and_clears_modified() {
-        let path = std::env::temp_dir().join(format!("drawplus-save-{},aff", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rsdraw-save-{},aff", std::process::id()));
         let mut doc = Document {
             path: Some(path.clone()),
             ..Document::default()

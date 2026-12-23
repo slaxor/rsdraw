@@ -1,6 +1,6 @@
-| drawplus default key bindings, Zap Keys file syntax:
+| rsdraw default key bindings, wimp's Keys syntax:
 | [s][c]Key  COMMAND[:COMMAND...]   s = Shift, c = Ctrl
-| Override with ~/.config/drawplus/keys
+| Override with ~/.config/rsdraw/keys
 
 F3	SAVE
 cF3	QUICKSAVE

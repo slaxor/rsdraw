@@ -63,7 +63,7 @@ impl Config {
     pub fn from_sources(keys: &str, menus: &str, fonts: Fonts) -> Result<Self, ConfigError> {
         Ok(Self {
             font: Font::spleen(),
-            about: wimp::about!("drawplus"),
+            about: wimp::about!("rsdraw"),
             keys: Keymap::parse(keys).map_err(ConfigError::Keys)?,
             menus: MenuSet::parse(menus, &[]).map_err(ConfigError::Menus)?,
             fonts,

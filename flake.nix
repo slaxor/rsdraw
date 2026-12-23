@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 {
-  description = "drawplus";
+  description = "rsdraw";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     rust-overlay.url = "github:oxalica/rust-overlay";
@@ -44,7 +44,7 @@
     in
     {
       packages.x86_64-linux.default = pkgs.rustPlatform.buildRustPackage {
-        pname = "drawplus";
+        pname = "rsdraw";
         version = cargoToml.workspace.package.version;
         src = ./.;
         env = wimp.lib.buildEnv self ./Cargo.lock cargoToml.workspace.package.version;
@@ -54,13 +54,13 @@
         };
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postFixup = ''
-          patchelf --add-rpath ${runtimePath} $out/bin/drawplus
-          wrapProgram $out/bin/drawplus --prefix PATH : ${pkgs.fontconfig.bin}/bin
+          patchelf --add-rpath ${runtimePath} $out/bin/rsdraw
+          wrapProgram $out/bin/rsdraw --prefix PATH : ${pkgs.fontconfig.bin}/bin
         '';
         postInstall = ''
-          install -Dm644 packaging/drawplus.desktop -t $out/share/applications
-          install -Dm644 packaging/icon.svg "$out/share/icons/hicolor/scalable/apps/drawplus.svg"
-          install -Dm644 packaging/drawplus.xml -t $out/share/mime/packages
+          install -Dm644 packaging/rsdraw.desktop -t $out/share/applications
+          install -Dm644 packaging/icon.svg "$out/share/icons/hicolor/scalable/apps/rsdraw.svg"
+          install -Dm644 packaging/rsdraw.xml -t $out/share/mime/packages
         '';
       };
       devShells.x86_64-linux.default = pkgs.mkShell {

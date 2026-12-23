@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! Pictures inside Draw files: RISC OS sprites (in sprite and transformed
+//! Pictures inside Draw files: sprites (in sprite and transformed
 //! sprite objects) and JPEG images, decoded to RGBA for rendering, plus
 //! the matrices that place them.
 
