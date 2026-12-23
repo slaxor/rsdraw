@@ -425,25 +425,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
-name = "drawplus"
-version = "1.1.11"
-dependencies = [
- "jpeg-decoder",
- "tiny-skia",
- "ttf-parser",
- "wimp",
-]
-
-[[package]]
-name = "drawplus-gui"
-version = "1.1.11"
-dependencies = [
- "drawplus",
- "wimp",
- "winit",
-]
-
-[[package]]
 name = "dtor"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1385,6 +1366,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "rsdraw"
+version = "1.1.11"
+dependencies = [
+ "jpeg-decoder",
+ "tiny-skia",
+ "ttf-parser",
+ "wimp",
+]
+
+[[package]]
+name = "rsdraw-gui"
+version = "1.1.11"
+dependencies = [
+ "rsdraw",
+ "wimp",
+ "winit",
+]
+
+[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2076,7 +2076,7 @@ dependencies = [
 [[package]]
 name = "wimp"
 version = "0.2.10"
-source = "git+https://git.int.m11s.de/slaxor/wimp#067c5536e455d2f77ca918020c633dc66e758fab"
+source = "git+https://git.int.m11s.de/slaxor/wimp#2c615888566b61db0766dc1429c533cfaa4a23dc"
 dependencies = [
  "aes-gcm",
  "arboard",
