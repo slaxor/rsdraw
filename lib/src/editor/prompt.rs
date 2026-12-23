@@ -42,7 +42,6 @@ impl Prompt {
 
 impl Editor {
     pub(super) fn ask(&mut self, ask: Ask, initial: &str) -> Action {
-        self.popups.close();
         self.prompt = Some(Prompt {
             ask,
             text: TextField::new(initial),

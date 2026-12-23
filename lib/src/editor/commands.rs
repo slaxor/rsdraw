@@ -39,7 +39,6 @@ pub static COMMANDS: &[Command] = &[
         "INFO",
         "Which drawplus this is: version, authors, license",
         |ed, _| {
-            ed.popups.close();
             ed.info.open(&ed.config.about);
             Action::Redraw
         },

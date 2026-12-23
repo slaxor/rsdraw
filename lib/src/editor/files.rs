@@ -82,7 +82,6 @@ impl Editor {
     }
 
     fn show_picker(&mut self, picker: FilePicker, purpose: Purpose) -> Action {
-        self.popups.close();
         self.prompt = None;
         self.picker = Some((picker, purpose));
         Action::Redraw
@@ -204,7 +203,7 @@ mod tests {
             .picker
             .as_ref()
             .expect("untitled drawings ask for a name");
-        assert_eq!(picker.name(), "DrawFile,aff");
+        assert_eq!(picker.name(), "DrawFile");
         ed.handle(Input::Key(Stroke {
             key: Key::Char('u'),
             ctrl: true,
@@ -215,7 +214,7 @@ mod tests {
         assert!(ed.picker.is_none());
         assert!(path.is_file());
         std::fs::remove_file(&path).expect("cleanup");
-        assert_eq!(ed.title(), path.display().to_string());
+        assert_eq!(ed.title(), typed_name.display().to_string());
     }
 
     #[test]
@@ -232,7 +231,7 @@ mod tests {
                 (false, Action::Replace(window)) | (true, Action::Open(window)) => window,
                 (_, other) => panic!("modified {modified}: {other:?}"),
             };
-            assert_eq!(window.title(), path.display().to_string());
+            assert_eq!(window.title(), wimp::filetype::shown_path(&path));
         }
         std::fs::remove_file(&path).expect("cleanup");
     }
@@ -253,7 +252,7 @@ mod tests {
                 (false, Action::Replace(window)) | (true, Action::Open(window)) => window,
                 (_, other) => panic!("modified {modified}: {other:?}"),
             };
-            assert_eq!(window.title(), path.display().to_string());
+            assert_eq!(window.title(), wimp::filetype::shown_path(&path));
         }
         std::fs::remove_file(&path).expect("cleanup");
         let mut ed = test_editor();

@@ -9,7 +9,7 @@ use tiny_skia::Pixmap;
 use wimp::canvas::{Canvas, Rect};
 use wimp::palette::{BLACK, DARK_BLUE, GREY1, GREY4, WHITE};
 
-use super::{Action, Editor, MenuEvent};
+use super::{Action, Editor};
 use crate::drawfile::Drawing;
 use crate::render;
 
@@ -92,12 +92,7 @@ impl Editor {
     pub(super) fn pane_menu(&mut self, x: i32, y: i32) -> Option<Action> {
         let i = self.pane_item_at(x, y)?;
         self.menu_target = Some(self.config.library.borrow().names()[i].to_owned());
-        Some(
-            self.with_menus(|popups, ctx| match popups.open(ITEM_MENU, x, y, ctx) {
-                MenuEvent::None => MenuEvent::Redraw,
-                event => event,
-            }),
-        )
+        Some(Action::Menu(ITEM_MENU.into()))
     }
 
     /// Scrolls the pane by `rows`.
@@ -286,8 +281,8 @@ mod tests {
     #[test]
     fn menu_over_an_object_acts_on_it() {
         let mut ed = with_three();
-        click_item(&mut ed, 0, Button::Menu);
-        assert!(ed.popups.is_open());
+        let menu = click_item(&mut ed, 0, Button::Menu);
+        assert_eq!(menu, Action::Menu(ITEM_MENU.into()));
         run_str(&mut ed, "LIBDELETE");
         assert_eq!(ed.config.library.borrow().names(), ["b", "c"]);
     }

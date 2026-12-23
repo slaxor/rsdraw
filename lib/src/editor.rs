@@ -32,7 +32,7 @@ use wimp::furniture::{self, Furniture, Layout, Part};
 use wimp::input::{Button, Input};
 use wimp::keymap::Stroke;
 use wimp::palette::{BLACK, GREY1, GREY4, WHITE};
-use wimp::popups::{MenuContext, MenuEvent, Popups};
+use wimp::popups::MenuContext;
 use wimp::snapshot;
 
 use crate::config::Config;
@@ -68,7 +68,8 @@ pub struct Editor {
     style: Style,
     drag: Option<Drag>,
     pending: Option<Pending>,
-    popups: Popups,
+    /// What the menu entry under the pointer does.
+    menu_help: Option<String>,
     prompt: Option<Prompt>,
     closing: Option<Dialog<Closing>>,
     info: InfoBox,
@@ -172,7 +173,7 @@ impl Editor {
             style: Style::default(),
             drag: None,
             pending: None,
-            popups: Popups::default(),
+            menu_help: None,
             prompt: None,
             closing: None,
             info: InfoBox::default(),
@@ -188,7 +189,7 @@ impl Editor {
             .doc
             .path
             .as_ref()
-            .map_or_else(|| "<Untitled>".into(), |p| p.display().to_string());
+            .map_or_else(|| "<Untitled>".into(), |p| wimp::filetype::shown_path(p));
         if self.doc.modified() {
             format!("{name} *")
         } else {
@@ -209,7 +210,7 @@ impl Editor {
         }
         self.shift = shift;
         match self.pointer {
-            Some((x, y)) if !self.popups.is_open() => self.pointer_moved(x, y),
+            Some((x, y)) => self.pointer_moved(x, y),
             _ => Action::None,
         }
     }
@@ -266,9 +267,6 @@ impl Editor {
     }
 
     fn press(&mut self, x: i32, y: i32, button: Button) -> Action {
-        if self.popups.is_open() {
-            return self.with_menus(|popups, ctx| popups.press(x, y, button, ctx));
-        }
         if let Some(field) = self.prompt_field()
             && button != Button::Menu
         {
@@ -281,7 +279,7 @@ impl Editor {
             if let Some(action) = self.pane_menu(x, y) {
                 return action;
             }
-            return self.with_menus(|popups, ctx| popups.open(WINDOW_MENU, x, y, ctx));
+            return Action::Menu(WINDOW_MENU.into());
         }
         if self.pane_rect().contains(x, y) {
             return self.pane_press(x, y);
@@ -310,9 +308,6 @@ impl Editor {
     }
 
     fn motion(&mut self, x: i32, y: i32) -> Action {
-        if self.popups.is_open() {
-            return self.with_menus(|popups, ctx| popups.motion(x, y, ctx));
-        }
         if let Some(Drag::Slider { vertical, grab }) = self.drag {
             return self.drag_slider(vertical, grab, x, y);
         }
@@ -320,10 +315,6 @@ impl Editor {
     }
 
     fn key(&mut self, stroke: Stroke) -> Action {
-        if self.popups.is_open() && stroke == Stroke::plain(wimp::keymap::Key::Escape) {
-            self.popups.close();
-            return Action::Redraw;
-        }
         if self.prompt.is_some() {
             return self.prompt_key(stroke);
         }
@@ -347,35 +338,6 @@ impl Editor {
             ('r', Some(_)) => self.turn(1),
             ('R', Some(_)) => self.turn(-1),
             _ => self.pending_char(c),
-        }
-    }
-
-    /// Runs the popups with a menu context, then acts on what they report.
-    fn with_menus(&mut self, act: impl FnOnce(&mut Popups, &MenuContext) -> MenuEvent) -> Action {
-        let mut popups = std::mem::take(&mut self.popups);
-        let config = Rc::clone(&self.config);
-        let event = act(&mut popups, &self.menu_context(&config));
-        let action = match event {
-            MenuEvent::None => Action::None,
-            MenuEvent::Redraw => Action::Redraw,
-            MenuEvent::Run { calls, keep_open } => {
-                let action = Action::Redraw.and(self.run(&calls));
-                if keep_open {
-                    popups.refresh(&self.menu_context(&config));
-                }
-                action
-            }
-        };
-        self.popups = popups;
-        action
-    }
-
-    fn menu_context<'a>(&'a self, config: &'a Config) -> MenuContext<'a> {
-        MenuContext {
-            menus: &config.menus,
-            host: self,
-            font: &config.font,
-            bounds: Rect::new(0, 0, self.layout.w, self.layout.h),
         }
     }
 
@@ -532,7 +494,6 @@ impl Editor {
                 horizontal,
             },
         );
-        self.popups.draw(canvas, &config.font);
         self.draw_picker(canvas);
         self.draw_closing(canvas);
         let bounds = Rect::new(0, 0, self.layout.w, self.layout.h);
@@ -589,8 +550,8 @@ impl Editor {
             return;
         }
         let help = self
-            .popups
-            .hover_help(&self.menu_context(&config))
+            .menu_help
+            .clone()
             .or_else(|| self.drag_status())
             .or_else(|| self.message.clone())
             .unwrap_or_else(|| self.hint().into());
@@ -679,6 +640,24 @@ impl wimp::app::View for Editor {
         self.set_shift(shift)
     }
 
+    fn menus(&self) -> Option<MenuContext<'_>> {
+        Some(MenuContext {
+            menus: &self.config.menus,
+            host: self,
+            font: &self.config.font,
+            bounds: Rect::new(0, 0, self.layout.w, self.layout.h),
+        })
+    }
+
+    fn menu_chosen(&mut self, calls: &[wimp::command::Call]) -> Action {
+        self.run(calls)
+    }
+
+    fn menu_help(&mut self, help: Option<String>) -> Action {
+        self.menu_help = help;
+        Action::Redraw
+    }
+
     fn new_window(&mut self) -> Option<Editor> {
         Some(Editor::new(Rc::clone(&self.config)))
     }
@@ -756,7 +735,7 @@ mod tests {
         assert_eq!(ed.title(), "<Untitled>");
         ed.doc.path = Some("/tmp/a,aff".into());
         ed.doc.edit(|_| {});
-        assert_eq!(ed.title(), "/tmp/a,aff *");
+        assert_eq!(ed.title(), "/tmp/a *", "the type stays out of the title");
     }
 
     #[test]
@@ -811,7 +790,7 @@ mod tests {
                 "{label}"
             );
             assert_eq!(ed.doc.modified(), modifies, "{label}");
-            assert!(ed.title().starts_with("/home/mine,aff"), "{label}");
+            assert!(ed.title().starts_with("/home/mine"), "{label}");
         }
     }
 

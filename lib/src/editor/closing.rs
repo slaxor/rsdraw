@@ -24,7 +24,6 @@ impl Editor {
         if !self.doc.modified() {
             return Action::Close;
         }
-        self.popups.close();
         self.prompt = None;
         self.closing = Some(
             Dialog::new("Drawing modified", "Save the changes before closing?")
