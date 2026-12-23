@@ -24,8 +24,8 @@ jobs:
   # pipeline is tried before a tag, and pushes the web page as
   # <owner>/drawplus-web to Gitea's registry: master as :master, which the
   # testing deployment then pulls, a version tag as that version, with
-  # the rest on the Gitea release. With wimp's scripts (see its README,
-  # Releases).
+  # the rest on the Gitea release, and on GitHub's if there is a mirror.
+  # With wimp's scripts (see its README, Releases).
   release:
     if: github.event_name == 'push'
     needs: [test]
@@ -54,3 +54,8 @@ jobs:
         run: bash "${WIMP}/scripts/testing-rollout.sh" drawplus
         env:
           TESTING_KUBECONFIG: ${{ secrets.TESTING_KUBECONFIG }}
+      - if: startsWith(github.ref, 'refs/tags/v') && vars.MIRROR != ''
+        run: bash "${WIMP}/scripts/github-release.sh" "${GITHUB_REF_NAME}" dist/*
+        env:
+          MIRROR: ${{ vars.MIRROR }}
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
