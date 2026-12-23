@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use wimp::canvas::{Canvas, Rect};
 use wimp::filepicker::{FilePicker, PickEvent};
+use wimp::filetype::Kind;
 use wimp::input::Input;
 
 use super::{Action, Editor};
@@ -40,14 +41,16 @@ impl Editor {
 
     /// Shows the picker for opening a file in a new window.
     pub(super) fn pick_open(&mut self) -> Action {
-        let picker = FilePicker::open(self.doc.path.as_deref());
+        let picker =
+            FilePicker::open(self.doc.path.as_deref()).only(&[Kind::Type(drawfile::FILETYPE)]);
         self.show_picker(picker, Purpose::Open)
     }
 
     /// Shows the picker for a library file to use instead.
     pub(super) fn pick_library_load(&mut self) -> Action {
         let current = self.config.library.borrow().path.clone();
-        self.show_picker(FilePicker::open(current.as_deref()), Purpose::LoadLibrary)
+        let picker = FilePicker::open(current.as_deref()).only(&[Kind::Type(library::FILETYPE)]);
+        self.show_picker(picker, Purpose::LoadLibrary)
     }
 
     /// Shows the picker for saving the library to another file, which it
@@ -70,7 +73,8 @@ impl Editor {
         } else {
             "svg"
         };
-        let picker = FilePicker::save(Some(&export_name(&path, extension)));
+        let picker = FilePicker::save(Some(&export_name(&path, extension)))
+            .only(&[Kind::Extension(extension)]);
         self.show_picker(picker, purpose)
     }
 
