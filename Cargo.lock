@@ -2075,8 +2075,8 @@ dependencies = [
 
 [[package]]
 name = "wimp"
-version = "0.2.12"
-source = "git+https://git.int.m11s.de/slaxor/wimp#8d8521b4f5231ef196ad127ddb2d94564090cae7"
+version = "0.2.13"
+source = "git+https://git.int.m11s.de/slaxor/wimp#947e1b3b31e87ad6a77b97fe9222b074ed08e079"
 dependencies = [
  "aes-gcm",
  "arboard",
