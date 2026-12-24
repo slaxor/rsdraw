@@ -1367,7 +1367,7 @@ dependencies = [
 
 [[package]]
 name = "rsdraw"
-version = "1.1.11"
+version = "2.0.0"
 dependencies = [
  "jpeg-decoder",
  "tiny-skia",
@@ -1377,7 +1377,7 @@ dependencies = [
 
 [[package]]
 name = "rsdraw-gui"
-version = "1.1.11"
+version = "2.0.0"
 dependencies = [
  "rsdraw",
  "wimp",
@@ -2075,8 +2075,8 @@ dependencies = [
 
 [[package]]
 name = "wimp"
-version = "0.2.13"
-source = "git+https://git.int.m11s.de/slaxor/wimp#947e1b3b31e87ad6a77b97fe9222b074ed08e079"
+version = "1.0.0"
+source = "git+https://git.int.m11s.de/slaxor/wimp#78f94152b682d36b46f1244f489c4ec06e199fa0"
 dependencies = [
  "aes-gcm",
  "arboard",
