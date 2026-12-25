@@ -3,14 +3,14 @@ members = ["lib", "gui"]
 resolver = "2"
 
 [workspace.dependencies]
-wimp = { git = "https://git.int.m11s.de/slaxor/wimp" }
+wimp = { git = "https://github.com/slaxor/wimp" }
 
 [workspace.package]
 version = "2.0.0"
 edition = "2024"
 license = "GPL-3.0-only"
 authors = ["Sascha Teske"]
-homepage = "https://git.int.m11s.de/slaxor/rsdraw"
+homepage = "https://github.com/slaxor/rsdraw"
 
 [profile.release]
 lto = true

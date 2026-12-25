@@ -1,6 +1,6 @@
 # Installing rsdraw
 
-Every release on <https://git.int.m11s.de/slaxor/rsdraw/releases> carries:
+Every release on <https://github.com/slaxor/rsdraw/releases> carries:
 
 | System | File | Install with |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ There is no ready-made macOS build. With Rust installed
 (<https://rustup.rs>):
 
 ```sh
-cargo install --locked --git https://git.int.m11s.de/slaxor/rsdraw rsdraw-gui
+cargo install --locked --git https://github.com/slaxor/rsdraw rsdraw-gui
 ```
 
 ## Nix
@@ -27,20 +27,20 @@ cargo install --locked --git https://git.int.m11s.de/slaxor/rsdraw rsdraw-gui
 Run it without installing:
 
 ```sh
-nix run git+https://git.int.m11s.de/slaxor/rsdraw
+nix run git+https://github.com/slaxor/rsdraw
 ```
 
 Install it into your profile:
 
 ```sh
-nix profile install git+https://git.int.m11s.de/slaxor/rsdraw
+nix profile install git+https://github.com/slaxor/rsdraw
 ```
 
 Or take it into a NixOS or Home Manager flake:
 
 ```nix
 {
-  inputs.rsdraw.url = "git+https://git.int.m11s.de/slaxor/rsdraw";
+  inputs.rsdraw.url = "git+https://github.com/slaxor/rsdraw";
 
   # NixOS
   environment.systemPackages = [ inputs.rsdraw.packages.x86_64-linux.default ];

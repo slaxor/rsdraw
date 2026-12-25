@@ -1,7 +1,7 @@
 # rsdraw
 
 A small vector drawing program for Draw files (filetype &AFF, here
-usually `name,aff`), on [wimp](https://git.int.m11s.de/slaxor/wimp).
+usually `name,aff`), on [wimp](https://github.com/slaxor/wimp).
 
 ## Layout
 

@@ -6,7 +6,7 @@
     rust-overlay.url = "github:oxalica/rust-overlay";
     # Rust targets and CI tools shared by wimp's applications
     wimp = {
-      url = "git+https://git.int.m11s.de/slaxor/wimp";
+      url = "git+https://github.com/slaxor/wimp";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.rust-overlay.follows = "rust-overlay";
     };
